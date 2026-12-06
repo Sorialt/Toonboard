@@ -10,7 +10,7 @@ const board = document.querySelector("#board");
 const button_add_canvas = document.querySelector("#button_add_canvas");
 
 button_add_canvas.addEventListener("click", () =>{
-    create_new_canvas(window.innerWidth*0.8, window.innerHeight*0.8);
+    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
 });
 
 function create_new_canvas(width, height){

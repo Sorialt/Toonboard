@@ -17,31 +17,18 @@ body {
   background-color: white;
 }
 .canvas_segment {
-  /*border:2px solid cornsilk;
-  border-radius:5%;
-  padding:10px;
-    @media screen and (max-width: 420px) {
-        width: 100%;
-    }
-    @media screen and (min-width: 420px) {
-        min-width: 420;
-        width: 50vw;
-    }
-  overflow-wrap: break-word;
-  */
+  display: flex;
+  justify-content: center;
+  border: 2px;
 }
-.canvas_segment_image{
-    min-width: 90%;
-    align-self: center;
+#button_section{
+  display: flex;
+  justify-content: center;
 }
-button_
 
-button_add_canvas {
-  
-  background-color: darkgray;
-
-
-  align-self: center;
+#button_add_canvas {
+  width: 100vw;
+  height: 200%;
 }
 
 /*
