@@ -42,6 +42,14 @@ body {
   height: 200%;
 }
 
+#toolbar {
+  position: fixed;
+  left: 0px;
+  top: 10vh;
+  border:5px solid cornflowerblue;
+  margin: 20px;
+}
+
 /*
 input {
     width: 100%;
