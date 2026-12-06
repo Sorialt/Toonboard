@@ -6,4 +6,4 @@
 - press remove to remove a canvas
 - press print to export pages
 
-
+[이 링크에서 바로 사용할 수 있습니다.](https://sorialt.github.io/Toonboard/visible/board.html?)

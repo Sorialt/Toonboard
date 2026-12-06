@@ -5,8 +5,11 @@ const board = document.querySelector("#board");
 const button_add_canvas = document.querySelector("#button_add_canvas");
 const button_print = document.querySelector("#button_print");
 const button_undo = document.querySelector("#button_undo");
+const button_eraser = document.querySelector("#button_eraser");
+const button_pencil = document.querySelector("#button_pencil");
+button_pencil.style.backgroundColor = "cornflowerblue";
 
-let selected_tool;
+let selected_tool = "pencil", selected_color = "black";
 let last_x, last_y;
 let pen_down = false, was_drawing = false, recent_canvas;
 let snapshots = [];
@@ -25,6 +28,16 @@ button_print.addEventListener("click", () =>{
    window.print();
 });
 
+button_eraser.addEventListener("click", () =>{
+   selected_tool="eraser";
+    button_eraser.style.backgroundColor = "cornflowerblue";
+    button_pencil.style.backgroundColor = ""
+});
+button_pencil.addEventListener("click", () =>{
+   selected_tool="pencil";
+    button_eraser.style.backgroundColor = ""
+    button_pencil.style.backgroundColor = "cornflowerblue";
+});
 button_undo.addEventListener("click", ()=>{
     undo(); //else do nothing
 })
@@ -70,8 +83,8 @@ document.addEventListener('mousemove', (e)=>{
     last_x = x;
     last_y = y;
     // context.arc(x, y, 7.5, 0, Math.PI * 2);
-    context.lineWidth = 5;
-    context.strokeStyle = "black";
+    selected_tool == "pencil" ? context.lineWidth = 5 : context.lineWidth = 7
+    selected_tool == "pencil" ? context.strokeStyle = selected_color : context.strokeStyle = "white"
     context.stroke();
     context.closePath()
     
