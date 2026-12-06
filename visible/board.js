@@ -13,36 +13,54 @@ button_add_canvas.addEventListener("click", () =>{
 });
 
 
-canvas_list[canvas_list.length-1].addEventListener("mousemove", (e) => {
-    if (!(e.buttons & 1)) return;
-    let context = context_list[context_list.length-1]
-    context.beginPath();
-    context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
-    context.lineWidth = 5;
-    context.strokeStyle = "black";
-    context.stroke();
-    console.log("move", e.offsetX, e.offsetY)
-});
+// canvas_list[canvas_list.length-1].addEventListener("mousemove", (e) => {
+//     if (!(e.buttons & 1)) return;
+//     let context = context_list[context_list.length-1]
+//     context.beginPath();
+//     context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
+//     context.lineWidth = 5;
+//     context.strokeStyle = "black";
+//     context.stroke();
+//     console.log("move", e.offsetX, e.offsetY)
+// });
 
 
 function create_new_canvas(width, height){
-    let newCanvasSegment = document.createElement("div");
-    newCanvasSegment.classList.add("canvas_segment");
+    this.newCanvasSegment = document.createElement("div");
+    this.newCanvasSegment.classList.add("canvas_segment");
     board.appendChild(newCanvasSegment);
 
-    let newCanvas = document.createElement("canvas");
-    newCanvas.classList.add("canvas");
-    newCanvas.width = width;
-    newCanvas.height = height;
-    newCanvasSegment.appendChild(newCanvas);
+    this.newCanvas = document.createElement("canvas");
+    this.newCanvas.classList.add("canvas");
+    this.newCanvas.width = width;
+    this.newCanvas.height = height;
+    this.newCanvasSegment.appendChild(newCanvas);
 
-    let newDeleteButton = document.createElement("button");
-    newDeleteButton.innerHTML = "remove";
-    newCanvasSegment.appendChild(newDeleteButton);
+    this.newDeleteButton = document.createElement("button");
+    this.newDeleteButton.innerHTML = "remove";
+    this.newCanvasSegment.appendChild(newDeleteButton);
     
-    newDeleteButton.addEventListener("click", ()=>{
-        newCanvasSegment.remove();
+    this.newDeleteButton.addEventListener("click", ()=>{
+        this.newCanvasSegment.remove();
     })
+
+    this.context = newCanvas.getContext("2d");
+    this.newCanvas.addEventListener('mousedown', ()=>{
+        this.isDragging = true;
+    })
+    this.newCanvas.addEventListener('mouseup', ()=>{
+        this.isDragging = false;
+    })
+
+    this.newCanvas.addEventListener("mousemove", (e) => {
+        if (!(e.buttons & 1)) return;
+        this.context.beginPath();
+        this.context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
+        this.context.lineWidth = 5;
+        this.context.strokeStyle = "black";
+        this.context.stroke();
+        console.log("move", e.offsetX, e.offsetY)
+    });
 
     return newCanvas
 }
