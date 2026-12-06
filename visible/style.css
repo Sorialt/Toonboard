@@ -30,6 +30,12 @@ body {
   width: 100vw;
   height: 200%;
 }
+#button_print {
+  background-color: lightgreen;
+  color: black;
+  width: 100vw;
+  height: 200%;
+}
 
 /*
 input {

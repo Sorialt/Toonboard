@@ -2,6 +2,13 @@
 <html lang="ko">
 <head>
   <link rel="stylesheet" href="style.css">
+  <style>
+    @media print {
+        main :not(.canvas) {
+            display: none;
+        }
+    }
+  </style>
 </head>
 <body>
     <main>
@@ -12,6 +19,7 @@
         <section id="button_section">
             <div>
                 <button id="button_add_canvas" type="button">add canvas</button>
+                <button id="button_print" type="button">print</button>
             </div>
         </section>
     </main>

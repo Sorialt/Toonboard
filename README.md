@@ -4,5 +4,6 @@
 
 - press add canvas to create new canvas
 - press remove to remove a canvas
+- press print to export pages
 
 

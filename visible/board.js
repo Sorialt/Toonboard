@@ -3,13 +3,15 @@
 const board = document.querySelector("#board");
 
 const button_add_canvas = document.querySelector("#button_add_canvas");
+const button_print = document.querySelector("#button_print");
 
-let canvas_list = [];
-let context_list = [];
+let selected_tool;
 
 button_add_canvas.addEventListener("click", () =>{
-    canvas_list.push(create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64));
-    context_list.push(canvas_list[(canvas_list.length) -1].getContext("2d"));
+   create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
+});
+button_print.addEventListener("click", () =>{
+   window.print();
 });
 
 document.addEventListener('mousemove', (e)=>{
