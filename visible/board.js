@@ -12,18 +12,29 @@ button_add_canvas.addEventListener("click", () =>{
     context_list.push(canvas_list[(canvas_list.length) -1].getContext("2d"));
 });
 
+document.addEventListener('mousemove', (e)=>{
+    if (!(e.buttons & 1)) return;
 
-// canvas_list[canvas_list.length-1].addEventListener("mousemove", (e) => {
-//     if (!(e.buttons & 1)) return;
-//     let context = context_list[context_list.length-1]
-//     context.beginPath();
-//     context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
-//     context.lineWidth = 5;
-//     context.strokeStyle = "black";
-//     context.stroke();
-//     console.log("move", e.offsetX, e.offsetY)
-// });
 
+    const canvas = document.elementFromPoint(e.clientX, e.clientY)
+        ?.closest("canvas");
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+    context.beginPath();
+    context.arc(x, y, 7.5, 0, Math.PI * 2);
+    context.lineWidth = 5;
+    context.strokeStyle = "black";
+    context.stroke();
+
+    
+    console.log("move", e.offsetX, e.offsetY)
+})
 
 function create_new_canvas(width, height){
     this.newCanvasSegment = document.createElement("div");
@@ -43,24 +54,6 @@ function create_new_canvas(width, height){
     this.newDeleteButton.addEventListener("click", ()=>{
         this.newCanvasSegment.remove();
     })
-
-    this.context = newCanvas.getContext("2d");
-    this.newCanvas.addEventListener('mousedown', ()=>{
-        this.isDragging = true;
-    })
-    this.newCanvas.addEventListener('mouseup', ()=>{
-        this.isDragging = false;
-    })
-
-    this.newCanvas.addEventListener("mousemove", (e) => {
-        if (!(e.buttons & 1)) return;
-        this.context.beginPath();
-        this.context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
-        this.context.lineWidth = 5;
-        this.context.strokeStyle = "black";
-        this.context.stroke();
-        console.log("move", e.offsetX, e.offsetY)
-    });
 
     return newCanvas
 }
