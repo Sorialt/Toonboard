@@ -9,8 +9,10 @@ const board = document.querySelector("#board");
 
 const button_add_canvas = document.querySelector("#button_add_canvas");
 
+let canvas_list = [];
+
 button_add_canvas.addEventListener("click", () =>{
-    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
+    canvas_list.push(    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64));
 });
 
 function create_new_canvas(width, height){
@@ -20,6 +22,14 @@ function create_new_canvas(width, height){
 
     let newCanvas = create_canvas(width, height);
     newCanvasSegment.appendChild(newCanvas);
+
+    let newDeleteButton = document.createElement("button");
+    newDeleteButton.innerHTML = "remove";
+    newCanvasSegment.appendChild(newDeleteButton);
+    
+    newDeleteButton.addEventListener("click", ()=>{
+        newCanvasSegment.remove();
+    })
 
     //testing purposes
     //let newCardText = document.createTextNode("temp new card text");
