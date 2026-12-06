@@ -4,7 +4,10 @@
   <link rel="stylesheet" href="style.css">
   <style>
     @media print {
-        main :not(.canvas) {
+        #board:not(.canvas) {
+            display: none;
+        }
+        #button_section {
             display: none;
         }
     }

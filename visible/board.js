@@ -50,12 +50,22 @@ function create_new_canvas(width, height){
     this.newCanvasSegment.appendChild(newCanvas);
 
     this.newDeleteButton = document.createElement("button");
+    this.newDeleteButton.type = "button";
+    this.newDeleteButton.classList.add("button_remove_canvas");
     this.newDeleteButton.innerHTML = "remove";
     this.newCanvasSegment.appendChild(newDeleteButton);
     
-    this.newDeleteButton.addEventListener("click", ()=>{
-        this.newCanvasSegment.remove();
-    })
+    const deleteButtons = document.querySelectorAll(".button_remove_canvas");
+    for (let deleteButton of deleteButtons){
+        deleteButton.addEventListener("click", function(){
+            this.parentNode.remove(this.parentNode);
+        })
+    }
+
+    // this.newDeleteButton.addEventListener("click", ()=>{
+    //     //this.newCanvasSegment.remove();
+    //     this.parentNode.parentNode.removeChild(this.parentNode);
+    // })
 
     return newCanvas
 }

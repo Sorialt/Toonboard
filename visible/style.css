@@ -21,6 +21,11 @@ body {
   justify-content: center;
   border: 2px;
 }
+.button_remove_canvas{
+  z-index: 2;
+}
+
+
 #button_section{
   display: flex;
   justify-content: center;
