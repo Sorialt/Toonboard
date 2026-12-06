@@ -4,24 +4,36 @@ const board = document.querySelector("#board");
 
 const button_add_canvas = document.querySelector("#button_add_canvas");
 const button_print = document.querySelector("#button_print");
+const button_undo = document.querySelector("#button_undo");
 
 let selected_tool;
 let last_x, last_y;
-let pen_down = false;
+let pen_down = false, was_drawing = false, recent_canvas;
+let snapshots = [];
 
 button_add_canvas.addEventListener("click", () =>{
    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
+   pen_down=false;
 });
 button_print.addEventListener("click", () =>{
    window.print();
+   pen_down=false
 });
+
+button_undo.addEventListener("click", ()=>{
+    if (snapshots[0]) undo(); //else do nothing
+})
 
 document.addEventListener("mouseup", ()=>{
     pen_down=false;
+    was_drawing ? storedo() :
+    was_drawing = false;
 })
+
 document.addEventListener("mousedown", ()=>{
     pen_down=true;
 })
+
 
 document.addEventListener('mousemove', (e)=>{
     //if (!(e.buttons & 1)) return;
@@ -52,10 +64,34 @@ document.addEventListener('mousemove', (e)=>{
     context.strokeStyle = "black";
     context.stroke();
     context.closePath()
-
     
+    was_drawing = true;
+    recent_canvas = canvas;
+
     console.log("move", e.offsetX, e.offsetY)
 })
+
+
+function storedo(){
+    context = recent_canvas.getContext("2d");
+    if (snapshots.length >= 10) {
+        const index = snapshots.indexOf(snapshots[0]);
+        if (index > -1) {
+        snapshots.splice(index, 1);
+        }
+            }
+    snapshots.push([context.getImageData(0,0,recent_canvas.width,recent_canvas.height), recent_canvas])
+}
+function undo(){
+    context = recent_canvas.getContext("2d");
+    const index = snapshots.indexOf(snapshots[snapshots.length-1]);
+    if (index > -1) {
+    snapshots.splice(index, 1);
+    snapshots[snapshots.length-1]?recent_canvas = snapshots[snapshots.length-1][1]:pass
+    }
+    snapshots[snapshots.length-1] ? context.putImageData(snapshots[snapshots.length-1][0], 0, 0) :
+    console.log("undid")
+}
 
 function create_new_canvas(width, height){
     this.newCanvasSegment = document.createElement("div");
