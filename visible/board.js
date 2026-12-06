@@ -8,22 +8,21 @@ const button_undo = document.querySelector("#button_undo");
 
 let selected_tool;
 let last_x, last_y;
-let pen_down = false, was_drawing = false, recent_canvas, first_canvas = true;
+let pen_down = false, was_drawing = false, recent_canvas;
 let snapshots = [];
+let canvascount = 0;
 
 button_add_canvas.addEventListener("click", (e) =>{
    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
-   if (first_canvas){
+   if (canvascount == 0){
     recent_canvas = document.elementFromPoint(e.clientX, e.clientY)
         ?.closest("canvas");
     storedo()
-    first_canvas = false;
    }
-   pen_down=false;
+    canvascount ++;
 });
 button_print.addEventListener("click", () =>{
    window.print();
-   pen_down=false
 });
 
 button_undo.addEventListener("click", ()=>{
@@ -53,6 +52,11 @@ document.addEventListener('mousemove', (e)=>{
     const canvas = document.elementFromPoint(e.clientX, e.clientY)
         ?.closest("canvas");
     if (!canvas) return;
+    if (recent_canvas != canvas){
+        last_x = undefined;
+        last_y = undefined;
+        storedo();
+    }
 
     const context = canvas.getContext("2d");
     const rect = canvas.getBoundingClientRect();
@@ -121,6 +125,7 @@ function create_new_canvas(width, height){
     const deleteButtons = document.querySelectorAll(".button_remove_canvas");
     for (let deleteButton of deleteButtons){
         deleteButton.addEventListener("click", function(){
+            canvascount--;
             this.parentNode.remove(this.parentNode);
         })
     }
