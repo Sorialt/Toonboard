@@ -8,11 +8,17 @@ const button_undo = document.querySelector("#button_undo");
 
 let selected_tool;
 let last_x, last_y;
-let pen_down = false, was_drawing = false, recent_canvas;
+let pen_down = false, was_drawing = false, recent_canvas, first_canvas = true;
 let snapshots = [];
 
-button_add_canvas.addEventListener("click", () =>{
+button_add_canvas.addEventListener("click", (e) =>{
    create_new_canvas(window.innerWidth*0.4, window.innerWidth*0.64);
+   if (first_canvas){
+    recent_canvas = document.elementFromPoint(e.clientX, e.clientY)
+        ?.closest("canvas");
+    storedo()
+    first_canvas = false;
+   }
    pen_down=false;
 });
 button_print.addEventListener("click", () =>{
@@ -21,12 +27,12 @@ button_print.addEventListener("click", () =>{
 });
 
 button_undo.addEventListener("click", ()=>{
-    if (snapshots[0]) undo(); //else do nothing
+    undo(); //else do nothing
 })
 
 document.addEventListener("mouseup", ()=>{
     pen_down=false;
-    was_drawing ? storedo() :
+    if (was_drawing) storedo()
     was_drawing = false;
 })
 
@@ -87,10 +93,12 @@ function undo(){
     const index = snapshots.indexOf(snapshots[snapshots.length-1]);
     if (index > -1) {
     snapshots.splice(index, 1);
-    snapshots[snapshots.length-1]?recent_canvas = snapshots[snapshots.length-1][1]:pass
+    snapshots[snapshots.length-1] ? recent_canvas = snapshots[snapshots.length-1][1] : recent_canvas = undefined;
     }
-    snapshots[snapshots.length-1] ? context.putImageData(snapshots[snapshots.length-1][0], 0, 0) :
-    console.log("undid")
+    if (snapshots[snapshots.length-1]) {
+        context.putImageData(snapshots[snapshots.length-1][0], 0, 0);
+        console.log("undid");
+    }
 }
 
 function create_new_canvas(width, height){
