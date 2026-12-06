@@ -1,0 +1,40 @@
+:root{
+    color-scheme:dark;
+    color: cornflowerblue;
+}
+* {
+  margin:0;
+  padding:0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas_segment {
+  /*border:2px solid cornsilk;
+  border-radius:5%;
+  padding:10px;
+    @media screen and (max-width: 420px) {
+        width: 100%;
+    }
+    @media screen and (min-width: 420px) {
+        min-width: 420;
+        width: 50vw;
+    }
+  overflow-wrap: break-word;
+  */
+}
+.canvas_segment_image{
+    min-width: 90%;
+    align-self: center;
+}
+/*
+input {
+    width: 100%;
+}
+button {
+    width: 100%;
+}*/
