@@ -13,10 +13,16 @@ button_add_canvas.addEventListener("click", () =>{
 });
 
 
-// document.addEventListener("mouse_down", onmousedown, false);
-// document.addEventListener("mouse_move", onmousemove, false);
-
-    // let context = context_list[context_list.length-1]
+canvas_list[canvas_list.length-1].addEventListener("mousemove", (e) => {
+    if (!(e.buttons & 1)) return;
+    let context = context_list[context_list.length-1]
+    context.beginPath();
+    context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
+    context.lineWidth = 5;
+    context.strokeStyle = "black";
+    context.stroke();
+    console.log("move", e.offsetX, e.offsetY)
+});
 
 
 function create_new_canvas(width, height){
@@ -38,17 +44,5 @@ function create_new_canvas(width, height){
         newCanvasSegment.remove();
     })
 
-    context = newCanvas.getContext("2d");
-    
-    newCanvas.addEventListener("mousemove", (e) => {
-        context.beginPath();
-        context.arc(e.offsetX, e.offsetY, 7.5, 0, Math.PI * 2);
-        context.lineWidth = 5;
-        context.strokeStyle = "black";
-        context.stroke();
-        console.log("move", e.offsetX, e.offsetY)
-    });
-    //testing purposes
-    //let newCardText = document.createTextNode("temp new card text");
-    //newCanvasSegment.appendChild(newCardText);
+    return newCanvas
 }

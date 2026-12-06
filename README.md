@@ -1,12 +1,8 @@
 # Toonboard
-changed to html to meet time constraints
-maybe someday I will redo it in c++
-but I need to turn in the assignment
-in like 9 hours
+원하는 만큼 캔버스를 추가할 수 있는 간단한 그림 도구입니다.
 
-## to do:
-- figure out saving
-- figure out uploading
-- figure out multiple canvases
-- profit (not really because open source)
+
+- press add canvas to create new canvas
+- press remove to remove a canvas
+
 
